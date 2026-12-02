@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: MIT -->
-<!-- Firmware layers of stm32f7508-dk-baremetal (Z. BEN-AKKA, 11/10/2026) -->
+<!-- Firmware layers of stm32f7508-dk-baremetal (Z. BEN-AKKA, 02/12/2026) -->
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360"
      font-family="Atkinson, system-ui, sans-serif" font-size="14">
   <rect width="720" height="360" fill="#f7f9fb"/>
@@ -16,7 +16,7 @@
 
   <!-- Generic drivers -->
   <rect x="20" y="180" width="680" height="72" rx="10" fill="#ffffff" stroke="#e3e8ee"/>
-  <text x="360" y="204" text-anchor="middle" fill="#101725" font-weight="700">dev/common: generic drivers</text>
+  <text x="360" y="204" text-anchor="middle" fill="#101725" font-weight="700">stm32f7508-dk/board/common: generic drivers</text>
   <g fill="#1a4fa0" font-size="13">
     <text x="62"  y="234">gpio</text>
     <text x="122" y="234">led</text>
