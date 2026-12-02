@@ -5,13 +5,13 @@
 \brief      STM32F7508-DK wiring: pins, panel, QSPI flash, board descriptors.
 
 \author     Z. BEN-AKKA
-\version    1.2
-\date       18/11/2026
+\version    1.3
+\date       02/12/2026
 
 \details
   Every board provides board.h; the applications include it. It describes
   the hardware around the MCU (UM2470, MB1191 schematic) and gives the
-  generic drivers of dev/common the descriptors they take as parameters.
+  generic drivers of board/common the descriptors they take as parameters.
 
 \section board_board_h_version_history Version history
 | Version | Date       | Author      | Description                                   |
@@ -19,6 +19,7 @@
 | 1.0     | 11/10/2026 | Z. BEN-AKKA | Board wiring and descriptors, from defines.h. |
 | 1.1     | 28/10/2026 | Z. BEN-AKKA | PG12 on AF9 in the LCD pins documentation.    |
 | 1.2     | 18/11/2026 | Z. BEN-AKKA | Touch panel: I2C3, FT5336 address, INT pin.   |
+| 1.3     | 02/12/2026 | Z. BEN-AKKA | The drivers now live in board/common.         |
 ****************************
 */
 
