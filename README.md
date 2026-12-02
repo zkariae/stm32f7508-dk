@@ -1,50 +1,70 @@
 # stm32f7508-dk
 
-Board support for the **STM32F7508-DK** discovery kit (STM32F750N8, Cortex-M7),
-for register-level, bare-metal C firmware: no HAL, no CMSIS.
+Board support for the **STM32F7508-DK** discovery kit (STM32F750N8,
+Cortex-M7 at up to 216 MHz) to write bare-metal C firmware at register
+level: no HAL, no CMSIS, no CubeMX. It gives the register map, the board
+wiring, the startup code, the linker scripts, generic drivers and a CMake
+description of how to build and flash for this board.
 
-This repository is the board side of
-[stm32f7508-dk-baremetal](https://github.com/zkariae/stm32f7508-dk-baremetal),
-where it lives as a Git submodule at `stm32f7508-dk/`. It describes the
-hardware, how to build for it and program it, and holds the code every
-application builds on: the generic drivers, the documentation, the scripts
-and the host tools. What to build (the applications, the test firmware) is
-in the main repository (`../dev/apps`, `../tests`, `../Makefile`).
+## What's inside
 
-## Contents
+| Path              | Role |
+|:------------------|:-----|
+| `mcu.h`           | STM32F750N8 registers, bit fields and memory map (RM0385) |
+| `board.h`, `board.c` | Pins, LCD panel, QSPI flash, and the descriptors passed to the drivers (`BOARD_LED_LD1`, `BOARD_UART_VCP`...) |
+| `startup.c`       | Vector table, reset handler, entry into the ROM DFU when USER is held at reset |
+| `linker/`         | `internal-flash.ld` (64 KB at `0x08000000`), `qspi.ld` (execute in place at `0x90000000`) |
+| `toolchain.cmake` | CMake toolchain file: the `arm-none-eabi` tools |
+| `board.cmake`     | Board sources, memories and the `board_*` CMake functions (build, flash, DFU, reset) |
+| `board/common/`   | Generic drivers: `boot`, `delay`, `fb`, `font`, `gpio`, `i2c`, `led`, `ltdc`, `qspi`, `rcc`, `terminal`, `text`, `touch`, `uart`; `defines.h` (return codes) |
+| `board/tools/`    | Host tools: `dfu.py` (USB DFU), `fwhash.py`, `tamper.py`, `png2c.py`, `ttf2c.py` |
+| `board/scripts/`  | `format_cxx.sh` (clang-format) and the Doxygen configuration |
+| `board/docs/`     | Doxygen main page and images |
+| `.clang-format`   | Code style |
 
-| File            | Role                                                                 |
-|:----------------|:---------------------------------------------------------------------|
-| `mcu.h`         | STM32F750N8 registers, bit fields and memory map (RM0385)            |
-| `board.h/.c`    | Pins, RK043FN48H LCD panel, N25Q128A QSPI flash, and the descriptors passed to the drivers (`BOARD_LED_LD1`, `BOARD_UART_VCP`, `BOARD_LCD_TIMING`...) |
-| `startup.c`     | Vector table, reset handler, entry into the ROM DFU when USER is held |
-| `linker/`       | Memory layouts: internal flash, and execute-in-place from QSPI       |
-| `board.mk`      | Toolchain, board sources, memories (`flash`, `qspi`) and the recipes the root Makefile calls: `board_compile`, `board_link`, `board_flash`, `board_dfu`, `board_reset`... |
-| `board/common/` | Generic drivers (`gpio`, `uart`, `qspi`, `ltdc`, `touch`...) and text modules; the hardware they drive is a parameter. `defines.h` holds the return codes |
-| `board/docs/`   | Doxygen main page and images                                         |
-| `board/scripts/`| `format_cxx.sh` (clang-format), the `Doxyfile` and its theme         |
-| `board/tools/`  | Host tools: `dfu.py`, `fwhash.py`, `png2c.py`, `tamper.py`, `ttf2c.py` |
-| `.clang-format` | Code style, also applied to the applications of the main repository  |
+A driver never names a pin: the hardware is a parameter, taken from the
+descriptors of `board.h` (`LedInit(&BOARD_LED_LD1)`).
 
-## Contract with the main repository
+## Requirements
 
-Every board provides `mcu.h` (registers, included by the drivers),
-`board.h` (wiring, included by the applications), `board.mk` (build
-description, included by the root Makefile) and `board/` (drivers, docs,
-scripts and tools, found by the root Makefile under `$(BOARD_DIR)/board`).
-The main repository provides the applications, the test firmware and the
-root Makefile.
+| Tool | Tested | For |
+|:-----|:-------|:----|
+| `arm-none-eabi-gcc` | 10.3.1 | Compiling |
+| CMake | 3.22 (3.21 or later) | Building |
+| OpenOCD | 0.11.0 | Flashing through the on-board ST-LINK |
+| Python 3, `pyusb` | | `dfu.py`, flashing over USB DFU without the ST-LINK |
+| Python 3, Pillow | | `png2c.py`, `ttf2c.py` (images and fonts to C) |
+| clang-format 14, Doxygen | | Optional: formatting, documentation |
 
-## Usage
+OpenOCD runs without sudo once the udev rule shipped with it
+(`60-openocd.rules`) is installed and the user is in the `plugdev` group.
 
-From the root of the main repository:
+## Get it
+
+In an existing project, as a Git submodule (recommended):
 
 ```sh
-git submodule update --init      # after cloning the main repository
-make 01-blink-flash             # build and flash with the ST-LINK
-make help                       # every target
+git submodule add https://github.com/zkariae/stm32f7508-dk.git stm32f7508-dk
 ```
+
+On its own:
+
+```sh
+git clone https://github.com/zkariae/stm32f7508-dk.git
+```
+
+A project that already has it as a submodule is cloned with
+`git clone --recurse-submodules <project>`, or with
+`git submodule update --init` after a plain clone.
+
+## Used by
+
+[stm32f7508-dk-baremetal](https://github.com/zkariae/stm32f7508-dk-baremetal):
+its applications, its hardware-in-the-loop bench and its CMake preset are
+built on this repository (`cmake --preset stm32f7508-dk`, then
+`cmake --build --preset stm32f7508-dk --target help`).
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). The font glyphs of `board/common/font` are under
+the SIL Open Font License 1.1 (`board/common/font/OFL.txt`).
