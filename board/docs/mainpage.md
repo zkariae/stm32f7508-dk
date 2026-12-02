@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: MIT -->
-<!-- Doxygen main page (Z. BEN-AKKA, 25/11/2026); images live in dev/docs/images. -->
+<!-- Doxygen main page (Z. BEN-AKKA, 02/12/2026); images live in board/docs/images. -->
 
 # STM32F7508-DK bare-metal {#mainpage}
 
@@ -27,23 +27,26 @@ written at register level: no HAL, no CMSIS, no CubeMX.
 
 ## Shared code
 
-The repository has two sides:
+The code has two sides:
 
-- **dev/**: what does not depend on the board.
-  - `apps/`: the applications above, one `main.c` each.
-  - `common/`: generic drivers (`gpio`, `led`, `uart`, `rcc`, `delay`, `ltdc`,
-    `fb`, `qspi`, `boot`, `i2c`, `touch`), the hardware they drive is a
-    parameter; text modules (`font`, `text`, `terminal`); `defines.h` holds the
-    project-wide return codes.
-  - `scripts/`, `tools/`, `docs/`: formatting, documentation, host tools.
-- **`stm32f7508-dk/`** (one folder per board, a Git submodule): everything
-  specific to that board, and nothing about the applications.
+- **The main repository**: what is built, and how it is tested.
+  - `dev/apps/`: the applications above, one `main.c` each.
+  - `tests/`: the HIL bench firmware and the host tests.
+  - `Makefile`: the images, their sources, modules and memories.
+- **`stm32f7508-dk/`** (one folder per board, a Git submodule): the board,
+  and the code every application builds on.
   - `board.mk`: toolchain, board sources, memories (flash, QSPI) and the
     recipes (compile, link, flash, DFU, reset) called by the root `Makefile`.
   - `mcu.h`: registers and bit fields of the microcontroller (RM0385).
   - `board.h`, `board.c`: pins, LCD panel, QSPI flash, and the descriptors
     passed to the drivers (`BOARD_LED_LD1`, `BOARD_UART_VCP`...).
   - `startup.c`, `linker/`: vector table, reset handler, memory layout.
+  - `board/common/`: generic drivers (`gpio`, `led`, `uart`, `rcc`, `delay`,
+    `ltdc`, `fb`, `qspi`, `boot`, `i2c`, `touch`), the hardware they drive is
+    a parameter; text modules (`font`, `text`, `terminal`); `defines.h` holds
+    the project-wide return codes.
+  - `board/scripts/`, `board/tools/`, `board/docs/`: formatting,
+    documentation, host tools.
 
 ## Build
 
