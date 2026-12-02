@@ -5,11 +5,11 @@
 \brief      STM32F750N8 registers, bit fields and memory map.
 
 \author     Z. BEN-AKKA
-\version    1.8
-\date       18/11/2026
+\version    1.9
+\date       02/12/2026
 
 \details
-  Every board provides mcu.h; the drivers of dev/common include it. Addresses
+  Every board provides mcu.h; the drivers of board/common include it. Addresses
   and offsets follow RM0385 (STM32F75xxx/74xxx reference manual).
   - Registers are lvalues: RCC_CR |= RCC_CR_HSEON;
   - GPIO macros take a port base address: GPIO_MODER(GPIOI_BASE).
@@ -27,6 +27,7 @@
 | 1.6     | 29/10/2026 | Z. BEN-AKKA | Formatted with clang-format.                |
 | 1.7     | 29/10/2026 | Z. BEN-AKKA | Add LTDC_CPSR, the current scan position.   |
 | 1.8     | 18/11/2026 | Z. BEN-AKKA | Add the I2C3 and HSI registers.             |
+| 1.9     | 02/12/2026 | Z. BEN-AKKA | The drivers now live in board/common.       |
 ****************************
 */
 
