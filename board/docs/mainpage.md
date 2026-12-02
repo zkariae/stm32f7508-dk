@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: MIT -->
-<!-- Doxygen main page (Z. BEN-AKKA, 02/12/2026); images live in board/docs/images. -->
+<!-- Doxygen main page (Z. BEN-AKKA, 02/12/2026, build with CMake); images live in board/docs/images. -->
 
 # STM32F7508-DK bare-metal {#mainpage}
 
@@ -32,11 +32,14 @@ The code has two sides:
 - **The main repository**: what is built, and how it is tested.
   - `dev/apps/`: the applications above, one `main.c` each.
   - `tests/`: the HIL bench firmware and the host tests.
-  - `Makefile`: the images, their sources, modules and memories.
+  - `CMakeLists.txt` (the root one, and one per application and test
+    image), `cmake/`, `CMakePresets.json`: the images, their sources,
+    modules and memories, one preset per board.
 - **`stm32f7508-dk/`** (one folder per board, a Git submodule): the board,
   and the code every application builds on.
-  - `board.mk`: toolchain, board sources, memories (flash, QSPI) and the
-    recipes (compile, link, flash, DFU, reset) called by the root `Makefile`.
+  - `board.cmake`: board sources, memories (flash, QSPI) and the recipes
+    (compile, link, flash, DFU, reset) called by the root `CMakeLists.txt`;
+    `toolchain.cmake`: the arm-none-eabi tools.
   - `mcu.h`: registers and bit fields of the microcontroller (RM0385).
   - `board.h`, `board.c`: pins, LCD panel, QSPI flash, and the descriptors
     passed to the drivers (`BOARD_LED_LD1`, `BOARD_UART_VCP`...).
@@ -50,11 +53,13 @@ The code has two sides:
 
 ## Build
 
+One CMake preset per board folder; the build folder is `work/build/<board>`.
+
 ```sh
-make 01-blink            # build one application
-make 01-blink-flash      # build and flash it with the ST-LINK
-make 07-lcd-logo-xip-flash   # flash the logo to QSPI, then the 08 bootloader
-make reset                   # restart: one boot, one logo
-make documentation       # this documentation, in work/doc/html
-make BOARD=<name> ...    # build for another board folder
+cmake --preset stm32f7508-dk                                          # configure, once
+cmake --build --preset stm32f7508-dk --target 01-blink                # build one application
+cmake --build --preset stm32f7508-dk --target 01-blink-flash          # build and flash it with the ST-LINK
+cmake --build --preset stm32f7508-dk --target 07-lcd-logo-xip-flash   # flash the logo to QSPI, then the 08 bootloader
+cmake --build --preset stm32f7508-dk --target reset                   # restart: one boot, one logo
+cmake --build --preset stm32f7508-dk --target documentation           # this documentation, in work/doc/html
 ```
