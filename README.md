@@ -6,9 +6,10 @@ for register-level, bare-metal C firmware: no HAL, no CMSIS.
 This repository is the board side of
 [stm32f7508-dk-baremetal](https://github.com/zkariae/stm32f7508-dk-baremetal),
 where it lives as a Git submodule at `stm32f7508-dk/`. It describes the
-hardware and how to build for it and program it; what to build (the
-applications, the generic drivers) is in the main repository (`../dev`,
-`../Makefile`).
+hardware, how to build for it and program it, and holds the code every
+application builds on: the generic drivers, the documentation, the scripts
+and the host tools. What to build (the applications, the test firmware) is
+in the main repository (`../dev/apps`, `../tests`, `../Makefile`).
 
 ## Contents
 
@@ -19,14 +20,20 @@ applications, the generic drivers) is in the main repository (`../dev`,
 | `startup.c`     | Vector table, reset handler, entry into the ROM DFU when USER is held |
 | `linker/`       | Memory layouts: internal flash, and execute-in-place from QSPI       |
 | `board.mk`      | Toolchain, board sources, memories (`flash`, `qspi`) and the recipes the root Makefile calls: `board_compile`, `board_link`, `board_flash`, `board_dfu`, `board_reset`... |
-| `.clang-format` | Code style; keep identical to `dev/.clang-format`                    |
+| `board/common/` | Generic drivers (`gpio`, `uart`, `qspi`, `ltdc`, `touch`...) and text modules; the hardware they drive is a parameter. `defines.h` holds the return codes |
+| `board/docs/`   | Doxygen main page and images                                         |
+| `board/scripts/`| `format_cxx.sh` (clang-format), the `Doxyfile` and its theme         |
+| `board/tools/`  | Host tools: `dfu.py`, `fwhash.py`, `png2c.py`, `tamper.py`, `ttf2c.py` |
+| `.clang-format` | Code style, also applied to the applications of the main repository  |
 
-## Contract with dev/
+## Contract with the main repository
 
 Every board provides `mcu.h` (registers, included by the drivers),
-`board.h` (wiring, included by the applications) and `board.mk` (build
-description, included by the root Makefile). A new board is a new
-repository with the same three files.
+`board.h` (wiring, included by the applications), `board.mk` (build
+description, included by the root Makefile) and `board/` (drivers, docs,
+scripts and tools, found by the root Makefile under `$(BOARD_DIR)/board`).
+The main repository provides the applications, the test firmware and the
+root Makefile.
 
 ## Usage
 
