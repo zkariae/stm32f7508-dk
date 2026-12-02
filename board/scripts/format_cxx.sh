@@ -6,7 +6,7 @@
 # \brief      Format the C sources with clang-format.
 #
 # \author     Z. BEN-AKKA
-# \version    1.1
+# \version    1.2
 # \date       02/12/2026
 #
 # \details
@@ -19,13 +19,14 @@
 #     stm32f7508-dk/board/scripts/format_cxx.sh           format in place
 #     stm32f7508-dk/board/scripts/format_cxx.sh --check   only report, fail if anything would change
 #
-#   Run from the root of the main repository (make format does).
+#   Run from the root of the main repository (the CMake format target does).
 #
 # \section format_cxx_sh_version_history Version history
 # | Version | Date       | Author      | Description      |
 # |:-------:|:----------:|:------------|:-----------------|
 # | 1.0     | 10/10/2026 | Z. BEN-AKKA | Initial version. |
 # | 1.1     | 02/12/2026 | Z. BEN-AKKA | Style of the board folder for every file; script in board/scripts. |
+# | 1.2     | 02/12/2026 | Z. BEN-AKKA | Run by the CMake format target. |
 # ****************************
 # */
 
