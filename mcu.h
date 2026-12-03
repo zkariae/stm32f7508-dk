@@ -4,9 +4,11 @@
 \file       stm32f7508-dk/mcu.h
 \brief      STM32F750N8 registers, bit fields and memory map.
 
+\ingroup    board
+
 \author     Z. BEN-AKKA
-\version    1.9
-\date       02/12/2026
+\version    1.10
+\date       03/12/2026
 
 \details
   Every board provides mcu.h; the drivers of board/common include it. Addresses
@@ -28,6 +30,7 @@
 | 1.7     | 29/10/2026 | Z. BEN-AKKA | Add LTDC_CPSR, the current scan position.   |
 | 1.8     | 18/11/2026 | Z. BEN-AKKA | Add the I2C3 and HSI registers.             |
 | 1.9     | 02/12/2026 | Z. BEN-AKKA | The drivers now live in board/common.       |
+| 1.10    | 03/12/2026 | Z. BEN-AKKA | Doxygen group Board.                        |
 ****************************
 */
 
