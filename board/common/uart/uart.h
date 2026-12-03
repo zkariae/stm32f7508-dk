@@ -4,9 +4,11 @@
 \file       common/uart/uart.h
 \brief      USART transmit and interrupt-driven receive API, 8N1.
 
+\ingroup    drivers
+
 \author     Z. BEN-AKKA
-\version    1.4
-\date       29/10/2026
+\version    1.5
+\date       03/12/2026
 
 \details
   Each USART is described by a Uart structure (instance, clock enable, and
@@ -21,6 +23,7 @@
 | 1.2     | 11/10/2026 | Z. BEN-AKKA | Board instances defined by the applications. |
 | 1.3     | 16/10/2026 | Z. BEN-AKKA | Declare non-blocking interrupt-driven RX API. |
 | 1.4     | 29/10/2026 | Z. BEN-AKKA | Formatted with clang-format.                 |
+| 1.5     | 03/12/2026 | Z. BEN-AKKA | Doxygen group Drivers.                       |
 ****************************
 */
 
