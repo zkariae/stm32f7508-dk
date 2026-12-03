@@ -4,9 +4,11 @@
 \file       common/rcc/rcc.h
 \brief      Clock configuration: 216 MHz system clock, LTDC pixel clock.
 
+\ingroup    drivers
+
 \author     Z. BEN-AKKA
-\version    1.2
-\date       29/10/2026
+\version    1.3
+\date       03/12/2026
 
 \details
   System: HSE / M (1 MHz VCO input) * N=432 / P=2 = 216 MHz; AHB /1, APB1 /4,
@@ -20,6 +22,7 @@
 | 1.0     | 10/10/2026 | Z. BEN-AKKA | Initial version.                                    |
 | 1.1     | 10/10/2026 | Z. BEN-AKKA | HSE frequency as a parameter; frequencies in names. |
 | 1.2     | 29/10/2026 | Z. BEN-AKKA | Bounded waits: functions return SUCCESS or TIMEOUT. |
+| 1.3     | 03/12/2026 | Z. BEN-AKKA | Doxygen group Drivers.                              |
 ****************************
 */
 
