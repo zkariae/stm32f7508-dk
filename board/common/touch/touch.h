@@ -4,9 +4,11 @@
 \file       common/touch/touch.h
 \brief      FT5336 capacitive touch controller, polled over I2C.
 
+\ingroup    drivers
+
 \author     Z. BEN-AKKA
-\version    1.1
-\date       20/11/2026
+\version    1.2
+\date       03/12/2026
 
 \details
   The I2C bus and the 7-bit address are parameters (BOARD_I2C_TOUCH,
@@ -22,6 +24,7 @@
 |:-------:|:----------:|:------------|:-----------------|
 | 1.0     | 18/11/2026 | Z. BEN-AKKA | Initial version. |
 | 1.1     | 20/11/2026 | Z. BEN-AKKA | TouchRead: a count above TOUCH_MAX_POINTS gives 0 points, not FAILURE. |
+| 1.2     | 03/12/2026 | Z. BEN-AKKA | Doxygen group Drivers. |
 ****************************
 */
 
