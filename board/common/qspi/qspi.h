@@ -4,9 +4,11 @@
 \file       common/qspi/qspi.h
 \brief      QUADSPI driver for a single serial NOR flash.
 
+\ingroup    drivers
+
 \author     Z. BEN-AKKA
-\version    1.5
-\date       29/10/2026
+\version    1.6
+\date       03/12/2026
 
 \details
   Chip independent: the flash size, read command and dummy cycles are
@@ -29,6 +31,7 @@
 | 1.3     | 27/10/2026 | Z. BEN-AKKA | Status, read, 4 KB erase and page program.   |
 | 1.4     | 28/10/2026 | Z. BEN-AKKA | QspiInit: timing and prescaler choice.       |
 | 1.5     | 29/10/2026 | Z. BEN-AKKA | QspiRead with FAST READ: valid to 108 MHz.   |
+| 1.6     | 03/12/2026 | Z. BEN-AKKA | Doxygen group Drivers.                       |
 ****************************
 */
 
