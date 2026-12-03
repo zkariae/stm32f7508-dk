@@ -4,9 +4,11 @@
 \file       stm32f7508-dk/board.c
 \brief      STM32F7508-DK wiring: pins, panel, QSPI flash, board descriptors.
 
+\ingroup    board
+
 \author     Z. BEN-AKKA
-\version    1.5
-\date       18/11/2026
+\version    1.6
+\date       03/12/2026
 
 \details
   API documented in board.h.
@@ -20,6 +22,7 @@
 | 1.3     | 28/10/2026 | Z. BEN-AKKA | PG12 (LTDC_B4) on AF9, not AF14.              |
 | 1.4     | 29/10/2026 | Z. BEN-AKKA | Formatted with clang-format.                  |
 | 1.5     | 18/11/2026 | Z. BEN-AKKA | Add the I2C3 descriptor of the touch panel.   |
+| 1.6     | 03/12/2026 | Z. BEN-AKKA | Doxygen group Board.                          |
 ****************************
 */
 
