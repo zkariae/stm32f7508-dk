@@ -4,9 +4,11 @@
 \file       common/delay/delay.h
 \brief      Busy-wait and SysTick-based delays.
 
+\ingroup    drivers
+
 \author     Z. BEN-AKKA
-\version    1.1
-\date       29/10/2026
+\version    1.2
+\date       03/12/2026
 
 \details
   DelayCycles() works at any clock without setup. DelayMs() and SysTickMs()
@@ -14,10 +16,11 @@
   defined here and replaces the weak default of startup.c).
 
 \section delay_h_version_history Version history
-| Version | Date       | Author      | Description      |
-|:-------:|:----------:|:------------|:-----------------|
-| 1.0     | 10/10/2026 | Z. BEN-AKKA | Initial version. |
-| 1.1     | 29/10/2026 | Z. BEN-AKKA | Add SysTickMs(). |
+| Version | Date       | Author      | Description            |
+|:-------:|:----------:|:------------|:-----------------------|
+| 1.0     | 10/10/2026 | Z. BEN-AKKA | Initial version.       |
+| 1.1     | 29/10/2026 | Z. BEN-AKKA | Add SysTickMs().       |
+| 1.2     | 03/12/2026 | Z. BEN-AKKA | Doxygen group Drivers. |
 ****************************
 */
 
