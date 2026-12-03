@@ -4,9 +4,11 @@
 \file       stm32f7508-dk/startup.c
 \brief      Reset handler, vector table and default exception handlers.
 
+\ingroup    board
+
 \author     Z. BEN-AKKA
-\version    1.6
-\date       29/10/2026
+\version    1.7
+\date       03/12/2026
 
 \details
   Shared by every application. On reset:
@@ -25,6 +27,7 @@
 | 1.4     | 11/10/2026 | Z. BEN-AKKA | Board folder at the repository root.         |
 | 1.5     | 16/10/2026 | Z. BEN-AKKA | Add the USART1 external interrupt vector.    |
 | 1.6     | 29/10/2026 | Z. BEN-AKKA | Vector table kept out of clang-format.       |
+| 1.7     | 03/12/2026 | Z. BEN-AKKA | Doxygen group Board.                         |
 ****************************
 */
 
