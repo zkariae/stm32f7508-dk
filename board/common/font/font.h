@@ -4,9 +4,11 @@
 \file       common/font/font.h
 \brief      Fixed-width bitmap fonts.
 
+\ingroup    text
+
 \author     Z. BEN-AKKA
-\version    1.1
-\date       02/12/2026
+\version    1.2
+\date       03/12/2026
 
 \details
   Each font is described by a Font structure (glyphs, cell, format, range).
@@ -18,6 +20,7 @@
 |:-------:|:----------:|:------------|:-----------------|
 | 1.0     | 25/11/2026 | Z. BEN-AKKA | Initial version. |
 | 1.1     | 02/12/2026 | Z. BEN-AKKA | Path of the ttf2c.py converter in board/tools. |
+| 1.2     | 03/12/2026 | Z. BEN-AKKA | Doxygen group Text. |
 ****************************
 */
 
