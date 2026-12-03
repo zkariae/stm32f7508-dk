@@ -4,9 +4,11 @@
 \file       common/terminal/terminal.h
 \brief      Character grid of a text terminal.
 
+\ingroup    text
+
 \author     Z. BEN-AKKA
-\version    1.0
-\date       25/11/2026
+\version    1.1
+\date       03/12/2026
 
 \details
   The received bytes change a grid of cells given by the caller; nothing is
@@ -14,9 +16,10 @@
   from what it shows, so that a line feed costs no pixel.
 
 \section terminal_h_version_history Version history
-| Version | Date       | Author      | Description      |
-|:-------:|:----------:|:------------|:-----------------|
-| 1.0     | 25/11/2026 | Z. BEN-AKKA | Initial version. |
+| Version | Date       | Author      | Description         |
+|:-------:|:----------:|:------------|:--------------------|
+| 1.0     | 25/11/2026 | Z. BEN-AKKA | Initial version.    |
+| 1.1     | 03/12/2026 | Z. BEN-AKKA | Doxygen group Text. |
 ****************************
 */
 
