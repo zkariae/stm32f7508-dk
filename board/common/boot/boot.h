@@ -4,18 +4,21 @@
 \file       common/boot/boot.h
 \brief      Hand-over from a bootloader to an application image.
 
+\ingroup    drivers
+
 \author     Z. BEN-AKKA
-\version    1.0
-\date       10/10/2026
+\version    1.1
+\date       03/12/2026
 
 \details
   An application image starts with its vector table: word 0 is the initial
   stack pointer, word 1 the reset handler address (Thumb bit set).
 
 \section boot_h_version_history Version history
-| Version | Date       | Author      | Description      |
-|:-------:|:----------:|:------------|:-----------------|
-| 1.0     | 10/10/2026 | Z. BEN-AKKA | Initial version. |
+| Version | Date       | Author      | Description            |
+|:-------:|:----------:|:------------|:-----------------------|
+| 1.0     | 10/10/2026 | Z. BEN-AKKA | Initial version.       |
+| 1.1     | 03/12/2026 | Z. BEN-AKKA | Doxygen group Drivers. |
 ****************************
 */
 
