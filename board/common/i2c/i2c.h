@@ -4,9 +4,11 @@
 \file       common/i2c/i2c.h
 \brief      Polled I2C master, 7-bit addresses.
 
+\ingroup    drivers
+
 \author     Z. BEN-AKKA
-\version    1.0
-\date       18/11/2026
+\version    1.1
+\date       03/12/2026
 
 \details
   Each I2C controller is described by an I2c structure (instance, clocks,
@@ -16,9 +18,10 @@
   internal pull-up: the board has external pull-ups on SCL and SDA.
 
 \section i2c_h_version_history Version history
-| Version | Date       | Author      | Description      |
-|:-------:|:----------:|:------------|:-----------------|
-| 1.0     | 18/11/2026 | Z. BEN-AKKA | Initial version. |
+| Version | Date       | Author      | Description            |
+|:-------:|:----------:|:------------|:-----------------------|
+| 1.0     | 18/11/2026 | Z. BEN-AKKA | Initial version.       |
+| 1.1     | 03/12/2026 | Z. BEN-AKKA | Doxygen group Drivers. |
 ****************************
 */
 
