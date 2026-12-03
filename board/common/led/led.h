@@ -4,9 +4,11 @@
 \file       common/led/led.h
 \brief      LED on a GPIO pin, either polarity.
 
+\ingroup    drivers
+
 \author     Z. BEN-AKKA
-\version    1.2
-\date       11/10/2026
+\version    1.3
+\date       03/12/2026
 
 \details
   Each LED is described by a Led structure (port, pin, polarity), defined by
@@ -18,6 +20,7 @@
 | 1.0     | 10/10/2026 | Z. BEN-AKKA | Initial version.                             |
 | 1.1     | 10/10/2026 | Z. BEN-AKKA | Generic: the LED is a parameter.             |
 | 1.2     | 11/10/2026 | Z. BEN-AKKA | Board instances defined by the applications. |
+| 1.3     | 03/12/2026 | Z. BEN-AKKA | Doxygen group Drivers.                       |
 ****************************
 */
 
