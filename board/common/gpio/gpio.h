@@ -4,9 +4,11 @@
 \file       common/gpio/gpio.h
 \brief      GPIO pin configuration and output control.
 
+\ingroup    drivers
+
 \author     Z. BEN-AKKA
-\version    1.1
-\date       10/10/2026
+\version    1.2
+\date       03/12/2026
 
 \details
   Ports are given by base address (GPIOx_BASE, or GPIO_PORT(PORT_x)). Enable
@@ -17,6 +19,7 @@
 |:-------:|:----------:|:------------|:-----------------------|
 | 1.0     | 10/10/2026 | Z. BEN-AKKA | Initial version.       |
 | 1.1     | 10/10/2026 | Z. BEN-AKKA | Add GpioEnableClock(). |
+| 1.2     | 03/12/2026 | Z. BEN-AKKA | Doxygen group Drivers. |
 ****************************
 */
 
