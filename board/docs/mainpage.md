@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: MIT -->
-<!-- Doxygen main page (Z. BEN-AKKA, 03/12/2026, links to the groups); images live in board/docs/images. -->
+<!-- Doxygen main page (Z. BEN-AKKA, 03/12/2026, command to open the documentation); images live in board/docs/images. -->
 
 # STM32F7508-DK bare-metal {#mainpage}
 
@@ -67,4 +67,5 @@ cmake --build --preset stm32f7508-dk --target 01-blink-flash          # build an
 cmake --build --preset stm32f7508-dk --target 07-lcd-logo-xip-flash   # flash the logo to QSPI, then the 08 bootloader
 cmake --build --preset stm32f7508-dk --target reset                   # restart: one boot, one logo
 cmake --build --preset stm32f7508-dk --target documentation           # this documentation, in work/doc/html
+explorer.exe "$(wslpath -w work/doc/html/index.html)"                 # open it in the Windows browser (WSL)
 ```
