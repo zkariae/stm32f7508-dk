@@ -1,0 +1,28 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!--
+  Doxygen layout: navigation tabs (Z. BEN-AKKA, 03/12/2026, version 1.0).
+  Contents lists the groups of board/docs/groups.md; the Namespaces tab is
+  renamed Host tools, since hiding it moves every Python member to the root
+  of the tree (doxygen 1.9.1). Pages without a group are hidden.
+-->
+<doxygenlayout version="1.0">
+  <navindex>
+    <tab type="mainpage" visible="yes" title=""/>
+    <tab type="modules" visible="yes" title="Contents" intro="The project by layer."/>
+    <tab type="pages" visible="no" title="" intro=""/>
+    <tab type="namespaces" visible="yes" title="Host tools">
+      <tab type="namespacelist" visible="yes" title="Host tools" intro="Python tools run on the PC, one module each."/>
+      <tab type="namespacemembers" visible="no" title="" intro=""/>
+    </tab>
+    <tab type="classes" visible="yes" title="">
+      <tab type="classlist" visible="yes" title="" intro=""/>
+      <tab type="classindex" visible="no" title=""/>
+      <tab type="hierarchy" visible="no" title="" intro=""/>
+      <tab type="classmembers" visible="yes" title="" intro=""/>
+    </tab>
+    <tab type="files" visible="yes" title="">
+      <tab type="filelist" visible="yes" title="" intro=""/>
+      <tab type="globals" visible="yes" title="" intro=""/>
+    </tab>
+  </navindex>
+</doxygenlayout>
