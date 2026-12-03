@@ -4,9 +4,11 @@
 \file       common/ltdc/ltdc.h
 \brief      LTDC display controller: timings, background colour, layer 1.
 
+\ingroup    drivers
+
 \author     Z. BEN-AKKA
-\version    1.1
-\date       11/10/2026
+\version    1.2
+\date       03/12/2026
 
 \details
   Panel independent: the panel is described by an LtdcTiming structure
@@ -18,6 +20,7 @@
 |:-------:|:----------:|:------------|:-----------------------------------|
 | 1.0     | 10/10/2026 | Z. BEN-AKKA | Initial version.                   |
 | 1.1     | 11/10/2026 | Z. BEN-AKKA | Panel defined by the applications. |
+| 1.2     | 03/12/2026 | Z. BEN-AKKA | Doxygen group Drivers.             |
 ****************************
 */
 
