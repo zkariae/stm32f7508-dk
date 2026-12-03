@@ -4,9 +4,11 @@
 \file       common/defines.h
 \brief      Project-wide definitions, independent of the board.
 
+\ingroup    drivers
+
 \author     Z. BEN-AKKA
-\version    1.1
-\date       11/10/2026
+\version    1.2
+\date       03/12/2026
 
 \details
   Return codes shared by every module (Contributing.md, part B.11). Registers
@@ -17,6 +19,7 @@
 |:-------:|:----------:|:------------|:------------------------------------------------|
 | 1.0     | 10/10/2026 | Z. BEN-AKKA | Initial version.                                |
 | 1.1     | 11/10/2026 | Z. BEN-AKKA | Registers and wiring moved to the board folder. |
+| 1.2     | 03/12/2026 | Z. BEN-AKKA | Doxygen group Drivers.                          |
 ****************************
 */
 
