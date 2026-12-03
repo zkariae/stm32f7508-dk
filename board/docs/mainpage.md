@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: MIT -->
-<!-- Doxygen main page (Z. BEN-AKKA, 02/12/2026, build with CMake); images live in board/docs/images. -->
+<!-- Doxygen main page (Z. BEN-AKKA, 03/12/2026, links to the groups); images live in board/docs/images. -->
 
 # STM32F7508-DK bare-metal {#mainpage}
 
@@ -25,12 +25,15 @@ written at register level: no HAL, no CMSIS, no CubeMX.
 | 10-touch-paint         | Finger painting with the touch panel, run in place from QSPI by the 08 bootloader |
 | 11-text-console        | Text received on the UART shown on the LCD, run in place from QSPI by the 08 bootloader |
 
+Each application has its own page under \ref applications "Applications".
+
 ## Shared code
 
 The code has two sides:
 
 - **The main repository**: what is built, and how it is tested.
-  - `dev/apps/`: the applications above, one `main.c` each.
+  - `dev/apps/`: the \ref applications "applications" above,
+    one `main.c` each.
   - `tests/`: the HIL bench firmware and the host tests.
   - `CMakeLists.txt` (the root one, and one per application and test
     image), `cmake/`, `CMakePresets.json`: the images, their sources,
@@ -44,12 +47,14 @@ The code has two sides:
   - `board.h`, `board.c`: pins, LCD panel, QSPI flash, and the descriptors
     passed to the drivers (`BOARD_LED_LD1`, `BOARD_UART_VCP`...).
   - `startup.c`, `linker/`: vector table, reset handler, memory layout.
-  - `board/common/`: generic drivers (`gpio`, `led`, `uart`, `rcc`, `delay`,
-    `ltdc`, `fb`, `qspi`, `boot`, `i2c`, `touch`), the hardware they drive is
-    a parameter; text modules (`font`, `text`, `terminal`); `defines.h` holds
-    the project-wide return codes.
+    `mcu.h`, `board.h`, `board.c` and `startup.c` form the \ref board "Board"
+    group.
+  - `board/common/`: generic \ref drivers "drivers" (`gpio`, `led`, `uart`,
+    `rcc`, `delay`, `ltdc`, `fb`, `qspi`, `boot`, `i2c`, `touch`), the
+    hardware they drive is a parameter; \ref text "text" modules (`font`,
+    `text`, `terminal`); `defines.h` holds the project-wide return codes.
   - `board/scripts/`, `board/tools/`, `board/docs/`: formatting,
-    documentation, host tools.
+    documentation, [host tools](namespaces.html).
 
 ## Build
 
