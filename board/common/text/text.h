@@ -4,9 +4,11 @@
 \file       common/text/text.h
 \brief      Text drawing into an RGB565 framebuffer.
 
+\ingroup    text
+
 \author     Z. BEN-AKKA
-\version    1.0
-\date       25/11/2026
+\version    1.1
+\date       03/12/2026
 
 \details
   Draws the glyphs of a Font into a Framebuffer, at 1 bit or 4 bits per pixel.
@@ -15,9 +17,10 @@
   caller.
 
 \section text_h_version_history Version history
-| Version | Date       | Author      | Description      |
-|:-------:|:----------:|:------------|:-----------------|
-| 1.0     | 25/11/2026 | Z. BEN-AKKA | Initial version. |
+| Version | Date       | Author      | Description         |
+|:-------:|:----------:|:------------|:--------------------|
+| 1.0     | 25/11/2026 | Z. BEN-AKKA | Initial version.    |
+| 1.1     | 03/12/2026 | Z. BEN-AKKA | Doxygen group Text. |
 ****************************
 */
 
