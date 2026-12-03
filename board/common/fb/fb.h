@@ -4,9 +4,11 @@
 \file       common/fb/fb.h
 \brief      Drawing into an RGB565 framebuffer.
 
+\ingroup    drivers
+
 \author     Z. BEN-AKKA
-\version    1.1
-\date       10/10/2026
+\version    1.2
+\date       03/12/2026
 
 \details
   Each framebuffer is described by a Framebuffer structure (pixels, size).
@@ -17,6 +19,7 @@
 |:-------:|:----------:|:------------|:-----------------------------------------|
 | 1.0     | 10/10/2026 | Z. BEN-AKKA | Initial version.                         |
 | 1.1     | 10/10/2026 | Z. BEN-AKKA | Generic: the framebuffer is a parameter. |
+| 1.2     | 03/12/2026 | Z. BEN-AKKA | Doxygen group Drivers.                   |
 ****************************
 */
 
